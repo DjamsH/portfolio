@@ -8,6 +8,7 @@ Thumbs.db
 
 # Captures de vérification et rapports d'audit (régénérables)
 shots/
+/png/
 reports/
 
 # Skills tiers installés localement pour Claude Code

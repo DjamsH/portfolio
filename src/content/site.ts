@@ -100,7 +100,7 @@ export const hero = {
   ],
   standfirst:
     'Quinze ans à faire tourner des systèmes décisionnels, dont six à les déménager dans le cloud.',
-  body: 'Je conçois, migre et industrialise des plateformes data sur Snowflake et Google Cloud, avec dbt et Airflow, puis j’y branche l’IA générative. Je connais l’existant à reprendre (Oracle, Teradata, Talend, ODI) aussi bien que la cible. C’est ce qui permet de mener une migration de bout en bout, de la conception jusqu’au run.',
+  body: 'Je conçois et migre des plateformes de données sur Snowflake et Google Cloud. Je développe aussi les outils qui permettent aux équipes de s’en servir au quotidien : explorer un territoire sur une carte, poser une question en français ou tester une hypothèse avec leurs propres fichiers.',
   primaryCta: { label: 'Discuter d’une mission', href: `mailto:${identity.email}` },
   secondaryCta: { label: 'Lire les études de cas', href: '#etudes-de-cas' },
   portrait: {
@@ -117,8 +117,8 @@ export const hero = {
 
 export const keyFigures: Figure[] = [
   { value: 15, suffix: ' ans', label: 'de data, dont six dans le cloud' }, // TODO: chiffre provisoire
-  { value: 1200, label: 'flux migrés' }, // TODO: chiffre provisoire
-  { value: 25, label: 'développeurs accompagnés' }, // TODO: chiffre provisoire
+  { value: 300, suffix: '+', label: 'flux migrés chez Auchan' },
+  { value: 7, label: 'développeurs accompagnés chez Oscaro' },
   { value: 35, prefix: '−', suffix: ' %', label: 'de coût de run' }, // TODO: chiffre provisoire
 ];
 
@@ -174,6 +174,7 @@ export const tools: Tool[] = [
   { id: 'docker', name: 'Docker', icon: 'docker', enabled: true },
   { id: 'kubernetes', name: 'Kubernetes', icon: 'kubernetes', enabled: true },
   { id: 'gitlab', name: 'GitLab', icon: 'gitlab', enabled: true },
+  { id: 'jira', name: 'Jira', icon: 'jira', enabled: true },
   { id: 'vault', name: 'Vault', icon: 'vault', enabled: true },
   { id: 'python', name: 'Python', icon: 'python', enabled: true },
   { id: 'sql', name: 'SQL', enabled: true },
@@ -190,6 +191,36 @@ export const tools: Tool[] = [
 // ---------------------------------------------------------------------------
 // 5. Études de cas
 // ---------------------------------------------------------------------------
+
+export const businessUses = [
+  {
+    id: 'carte',
+    role: 'Direction du réseau · Géomarketing',
+    question: 'Où ouvrir un magasin sans détourner les ventes du réseau existant ?',
+    usage: 'Deux communes ont un potentiel commercial comparable. Dans la première, les habitants fréquentent déjà un magasin voisin. Dans la seconde, le réseau couvre mal la demande. Comment les départager ?',
+    contribution: 'J’ai conçu une application cartographique qui rapproche clientèle observée, temps de trajet, concurrence et potentiel par famille de produits. La direction peut ainsi distinguer un marché peu exploité d’une zone où deux magasins se partageraient la même clientèle.',
+    steps: [
+      ['Mesurer la demande locale', 'J’ai automatisé avec Dagster la collecte de données publiques, notamment sur data.gouv.fr : transactions immobilières (DVF), revenus des ménages (INSEE) et établissements actifs (SIRENE). Vault gère les secrets des flux d’ingestion en développement.'],
+      ['Estimer le potentiel commercial de chaque commune', 'Dans Snowflake, j’ai utilisé dbt pour croiser les transactions immobilières, les revenus des ménages et les caractéristiques de l’habitat. Les équipes peuvent ainsi comparer deux communes par famille de produits et repérer les secteurs où la demande estimée est forte mais le réseau encore peu présent.'],
+      ['Comparer les zones sur la carte', 'Dans Next.js et MapLibre, je superpose les zones de chalandise observées et les secteurs accessibles dans un temps de trajet donné. Le modèle de Huff estime la probabilité de fréquenter chaque magasin selon son attractivité et la distance. Les recouvrements signalent un risque de cannibalisation, pas une perte de ventes certaine.'],
+      ['Interroger les chiffres et leurs définitions', '« Quel est le potentiel de cette commune ? » L’agent interroge les indicateurs avec Cortex Analyst à travers une vue sémantique. « Comment ce potentiel est-il calculé ? » Cortex Search retrouve la règle métier dans la documentation. La comparaison visuelle des territoires reste sur la carte.'],
+      ['Conserver les droits de chaque utilisateur', 'Sur Snowflake App Runtime, la connexion unique (SSO) identifie l’utilisateur. Les requêtes et les appels à l’agent conservent son identité, sans emprunter les droits du propriétaire de l’application. Avec Terraform, je distingue les rôles de consultation et de publication (RBAC).'],
+      ['Développer et publier séparément', 'J’utilise Cortex Code CLI et des connecteurs MCP pour explorer les sources pendant le développement. L’application et les composants IA ont des circuits de publication distincts : faire évoluer une définition métier ne nécessite pas de republier la carte.'],
+    ],
+  },
+  {
+    id: 'analyse',
+    role: 'Équipes métier · Sandbox analytique',
+    question: 'Comment tester une hypothèse sans modifier les chiffres officiels ?',
+    usage: 'Une analyste veut comparer plusieurs versions de ses objectifs aux ventes réalisées. Elle doit pouvoir modifier son fichier, partager les écarts avec son équipe et recommencer sans toucher au reporting officiel.',
+    contribution: 'J’ai conçu un espace de travail par équipe dans Snowflake. Les analystes y créent leurs propres tables, tandis que les données de référence restent en lecture seule.',
+    steps: [
+      ['Du fichier au résultat', 'L’interface Streamlit accompagne les imports et exports orchestrés par Dagster. L’analyste peut croiser ses objectifs et les ventes par magasin et par période, puis exporter les écarts pour sa réunion.'],
+      ['Une frontière entre essai et référence', 'Avec Terraform, je définis les schémas et les rôles par équipe. Le rôle autorise la lecture des sources nécessaires et réserve la création de tables au schéma de travail. Modifier un scénario ne réécrit donc pas les ventes.'],
+      ['Encadrer le coût des essais', 'J’isole les analyses sur une ressource de calcul dédiée. Elle se suspend après une minute d’inactivité et limite chaque requête à quinze minutes pour éviter qu’un essai oublié ne continue à consommer du calcul.'],
+    ],
+  },
+];
 
 export const casesIntro = {
   label: 'Études de cas',
@@ -216,7 +247,7 @@ export const cases: CaseStudy[] = [
     ],
     tools: ['snowflake', 'dbt', 'airflow', 'streamlit', 'terraform', 'kubernetes', 'gitlab'],
     figures: [
-      { value: 100, suffix: ' %', label: 'du périmètre RH repris sur Snowflake' }, // TODO: chiffre provisoire
+      { value: 100, suffix: ' %', label: 'des flux RH repris sur Snowflake' },
       {
         value: 6,
         label: 'briques tenues de bout en bout : ingestion, transformation, orchestration, IA, gouvernance, CI/CD',
@@ -244,7 +275,7 @@ export const cases: CaseStudy[] = [
     ],
     tools: ['bigquery', 'dbt', 'airflow', 'gcp', 'terraform', 'gitlab'],
     figures: [
-      { value: 25, label: 'développeurs dbt et SQL accompagnés' }, // TODO: chiffre provisoire
+      { value: 7, label: 'développeurs dbt et SQL accompagnés' },
       { value: 11, suffix: ' mois', label: 'de mission' }, // TODO: chiffre provisoire
     ],
     visual: 'lineage',
@@ -268,10 +299,10 @@ export const cases: CaseStudy[] = [
       'Snowflake : entrepôts, contrôle d’accès RBAC, gestion des secrets, interfaces Streamlit.',
       'Docker, Kubernetes, Terraform, CI/CD GitLab, Vault.',
     ],
-    tools: ['snowflake', 'dbt', 'airflow', 'fivetran', 'streamlit', 'terraform', 'vault'],
+    tools: ['snowflake', 'dbt', 'airflow', 'fivetran', 'streamlit', 'terraform', 'vault', 'gitlab', 'jira'],
     figures: [
       { value: 16, suffix: ' mois', label: 'de la page blanche à la production' }, // TODO: chiffre provisoire
-      { value: 4, label: 'briques assemblées : Fivetran, Snowflake, dbt, Airflow' }, // TODO: chiffre provisoire
+      { value: 7, label: 'outils clés : Fivetran, Snowflake, dbt, Airflow, Terraform, GitLab et Jira' },
     ],
     visual: 'mesh',
     visualAlt:
@@ -294,13 +325,13 @@ export const cases: CaseStudy[] = [
     ],
     tools: ['teradata', 'talend', 'bigquery', 'airflow', 'gcp', 'python'],
     figures: [
-      { value: 1200, label: 'flux migrés' }, // TODO: chiffre provisoire
+      { value: 300, suffix: '+', label: 'flux migrés' },
       { value: 35, prefix: '−', suffix: ' %', label: 'de coût de run' }, // TODO: chiffre provisoire
       { value: 40, suffix: ' mois', label: 'de mission' }, // TODO: chiffre provisoire
     ],
     visual: 'migration',
     visualAlt:
-      'Schéma : une grille de flux qui basculent un à un de Teradata et Talend vers BigQuery et Airflow.',
+      'Plus de 300 flux migrés de Teradata et Talend vers BigQuery et Airflow. La grille représente les 300 premiers.',
   },
 ];
 
