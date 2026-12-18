@@ -56,9 +56,14 @@ export type CaseStudy = {
 export const identity = {
   name: 'Djamel Harrous',
   role: 'Senior Data & AI Engineer',
-  email: 'dharrous@gmail.com',
+  email: 'contact@dharrous.dev',
   linkedin: 'https://www.linkedin.com/in/djamel-harrous-0197b469/',
-  company: 'NOXSY SASU',
+  company: 'GLOM IT',
+  street: '142 rue de Rivoli',
+  postalCode: '75001',
+  city: 'Paris',
+  siren: '130 511 983',
+  vat: 'FR20130511983',
   locations: ['Paris', 'Lille', 'Remote'],
 };
 
@@ -439,5 +444,5 @@ export const contact = {
   text: 'Décrivez votre existant, votre cible et votre échéance : cela suffit pour un premier échange.',
   cta: 'Écrire à Djamel',
   linkedinLabel: 'Profil LinkedIn',
-  legal: 'Djamel Harrous exerce au sein de NOXSY SASU.',
+  legal: `${identity.name} exerce au sein de ${identity.company}.`,
 };
