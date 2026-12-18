@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import Audience from '../components/Audience.astro';
+import { identity } from '../content/site';
+import { isEnglish } from '../lib/locale';
+const en = isEnglish(Astro.url);
+const title = en ? 'Legal notice & privacy' : 'Mentions légales et confidentialité';
+const frUrl = new URL('/confidentialite/', Astro.site);
+const enUrl = new URL('/en/privacy/', Astro.site);
+const sections = en ? [
+  ['Hosting', 'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. Cloudflare processes connection data such as your IP address, browser, requested URL and request time to deliver and secure the site. This serves our legitimate interest in keeping it available and secure.'],
+  ['Contact', 'The email link opens your own email app. If you write to us, NOXSY uses your address and message to reply and discuss your project. This is based on steps you request before a contract or our legitimate interest in answering other enquiries. We keep the correspondence for as long as needed to handle the request, subject to legal record-keeping obligations.'],
+  ['Optional analytics', 'Only with your consent, Cloudflare Web Analytics measures page views, referral sources, browser and device categories, country and loading times. The analytics script does not set advertising cookies. Your choice is stored locally for 180 days if your browser allows it. Change it below at any time. Withdrawal applies to future measurements.'],
+  ['Your rights', 'You may request access, correction, deletion, restriction or portability of your data, or object to processing where applicable. Contact NOXSY at the address below. You may also lodge a complaint with the French data protection authority (CNIL).'],
+] : [
+  ['Hébergement', 'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Pour servir et sécuriser le site, Cloudflare traite des données de connexion : adresse IP, navigateur, URL demandée et heure de la requête. Ce traitement repose sur notre intérêt légitime à assurer la disponibilité et la sécurité du site.'],
+  ['Contact', 'Le lien de contact ouvre votre messagerie. Si vous nous écrivez, NOXSY utilise votre adresse et votre message pour vous répondre et étudier votre projet. Ce traitement repose sur les mesures précontractuelles demandées ou sur notre intérêt légitime à répondre aux autres demandes. Les échanges sont conservés le temps de traiter la demande, sous réserve des obligations légales de conservation.'],
+  ['Mesure d’audience facultative', 'Uniquement avec votre accord, Cloudflare Web Analytics mesure les pages vues, la provenance des visites, le pays, les catégories de navigateurs et d’appareils et les temps de chargement. Ce script ne dépose pas de cookies publicitaires. Votre choix est mémorisé localement pendant 180 jours si votre navigateur le permet. Vous pouvez le modifier ci-dessous à tout moment. Le retrait vaut pour les mesures à venir.'],
+  ['Vos droits', 'Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation du traitement et, selon le cas, leur portabilité ou vous opposer au traitement. Écrivez à NOXSY à l’adresse ci-dessous. Vous pouvez aussi adresser une réclamation à la CNIL.'],
+];
+---
+<!doctype html>
+<html lang={en ? 'en' : 'fr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {identity.name}</title>
+    <meta name="description" content={en ? 'Publisher, hosting, data use, analytics choices and your rights on the NOXSY portfolio.' : 'Éditeur, hébergement, données personnelles, choix de mesure d’audience et droits sur le portfolio de NOXSY.'} />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="canonical" href={en ? enUrl : frUrl} />
+    <link rel="alternate" hreflang="fr" href={frUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+  </head>
+  <body>
+    <main class="wrap py-12">
+      <nav class="flex justify-between border-b pb-6">
+        <a href={en ? '/en/' : '/'}>← {identity.name}</a>
+        <a href={en ? '/confidentialite/' : '/en/privacy/'} lang={en ? 'fr' : 'en'}>{en ? 'Français' : 'English'}</a>
+      </nav>
+      <h1 class="my-10 text-5xl lg:text-7xl">{title}</h1>
+      <p>{identity.company} · SIREN 103 023 719 · {identity.name}</p>
+      <p><a class="underline" href={`mailto:${identity.email}`}>{identity.email}</a></p>
+      {sections.map(([heading, text]) => <section class="mt-8 max-w-[70ch]">
+        <h2 class="mb-3 text-3xl">{heading}</h2><p>{text}</p>
+      </section>)}
+      <p class="mt-5"><a class="underline" href={`mailto:${identity.email}`}>{identity.email}</a> · <a class="underline" href="https://www.cnil.fr/">CNIL</a></p>
+      <p class="mt-4 max-w-[70ch]">{en ? 'Cloudflare may process data outside the EEA, including in the United States. See ' : 'Cloudflare peut traiter des données hors de l’EEE, notamment aux États-Unis. Voir les '}
+        <a class="underline" href="https://www.cloudflare.com/cloudflare-customer-dpa/">{en ? 'Cloudflare’s transfer safeguards' : 'garanties de transfert de Cloudflare'}</a>.
+      </p>
+    </main>
+    <Audience english={en} />
+  </body>
+</html>

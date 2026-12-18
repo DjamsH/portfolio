@@ -57,8 +57,7 @@ export const identity = {
   name: 'Djamel Harrous',
   role: 'Senior Data & AI Engineer',
   email: 'dharrous@gmail.com',
-  // TODO: remplacer par l'URL du profil LinkedIn.
-  linkedin: 'https://www.linkedin.com/',
+  linkedin: 'https://www.linkedin.com/in/djamel-harrous-0197b469/',
   company: 'NOXSY SASU',
   locations: ['Paris', 'Lille', 'Remote'],
 };
@@ -66,7 +65,7 @@ export const identity = {
 export const seo = {
   title: 'Djamel Harrous, Senior Data & AI Engineer freelance',
   description:
-    'Migration de SI décisionnels vers Snowflake et Google Cloud, plateformes data sur dbt et Airflow, IA générative sur vos données. Freelance à Paris, Lille et à distance.',
+    'Djamel Harrous, freelance Data et IA à Paris, Lille et à distance. Migration Snowflake et Google Cloud, plateformes dbt et applications métier.',
   ogImage: '/og.png',
   ogImageAlt:
     'Djamel Harrous, Senior Data & AI Engineer. Du Teradata à l’IA générative, sans rien casser en route.',
