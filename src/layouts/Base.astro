@@ -51,7 +51,11 @@ const jsonLd = {
       image: ogImage,
       founder: { '@id': `${canonical}#person` },
       areaServed: ['Paris', 'Lille', 'France'],
-      address: { '@type': 'PostalAddress', addressLocality: 'Paris', addressCountry: 'FR' },
+      address: {
+        '@type': 'PostalAddress', streetAddress: identity.street, postalCode: identity.postalCode,
+        addressLocality: identity.city, addressCountry: 'FR',
+      },
+      vatID: identity.vat,
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: english ? 'Services' : 'Offre',

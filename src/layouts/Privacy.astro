@@ -9,14 +9,14 @@ const frUrl = new URL('/confidentialite/', Astro.site);
 const enUrl = new URL('/en/privacy/', Astro.site);
 const sections = en ? [
   ['Hosting', 'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. Cloudflare processes connection data such as your IP address, browser, requested URL and request time to deliver and secure the site. This serves our legitimate interest in keeping it available and secure.'],
-  ['Contact', 'The email link opens your own email app. If you write to us, NOXSY uses your address and message to reply and discuss your project. This is based on steps you request before a contract or our legitimate interest in answering other enquiries. We keep the correspondence for as long as needed to handle the request, subject to legal record-keeping obligations.'],
+  ['Contact', `The email link opens your own email app. If you write to us, ${identity.company} uses your address and message to reply and discuss your project. This is based on steps you request before a contract or our legitimate interest in answering other enquiries. We keep the correspondence for as long as needed to handle the request, subject to legal record-keeping obligations.`],
   ['Optional analytics', 'Only with your consent, Cloudflare Web Analytics measures page views, referral sources, browser and device categories, country and loading times. The analytics script does not set advertising cookies. Your choice is stored locally for 180 days if your browser allows it. Change it below at any time. Withdrawal applies to future measurements.'],
-  ['Your rights', 'You may request access, correction, deletion, restriction or portability of your data, or object to processing where applicable. Contact NOXSY at the address below. You may also lodge a complaint with the French data protection authority (CNIL).'],
+  ['Your rights', `You may request access, correction, deletion, restriction or portability of your data, or object to processing where applicable. Contact ${identity.company} at the address below. You may also lodge a complaint with the French data protection authority (CNIL).`],
 ] : [
   ['Hébergement', 'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Pour servir et sécuriser le site, Cloudflare traite des données de connexion : adresse IP, navigateur, URL demandée et heure de la requête. Ce traitement repose sur notre intérêt légitime à assurer la disponibilité et la sécurité du site.'],
-  ['Contact', 'Le lien de contact ouvre votre messagerie. Si vous nous écrivez, NOXSY utilise votre adresse et votre message pour vous répondre et étudier votre projet. Ce traitement repose sur les mesures précontractuelles demandées ou sur notre intérêt légitime à répondre aux autres demandes. Les échanges sont conservés le temps de traiter la demande, sous réserve des obligations légales de conservation.'],
+  ['Contact', `Le lien de contact ouvre votre messagerie. Si vous nous écrivez, ${identity.company} utilise votre adresse et votre message pour vous répondre et étudier votre projet. Ce traitement repose sur les mesures précontractuelles demandées ou sur notre intérêt légitime à répondre aux autres demandes. Les échanges sont conservés le temps de traiter la demande, sous réserve des obligations légales de conservation.`],
   ['Mesure d’audience facultative', 'Uniquement avec votre accord, Cloudflare Web Analytics mesure les pages vues, la provenance des visites, le pays, les catégories de navigateurs et d’appareils et les temps de chargement. Ce script ne dépose pas de cookies publicitaires. Votre choix est mémorisé localement pendant 180 jours si votre navigateur le permet. Vous pouvez le modifier ci-dessous à tout moment. Le retrait vaut pour les mesures à venir.'],
-  ['Vos droits', 'Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation du traitement et, selon le cas, leur portabilité ou vous opposer au traitement. Écrivez à NOXSY à l’adresse ci-dessous. Vous pouvez aussi adresser une réclamation à la CNIL.'],
+  ['Vos droits', `Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation du traitement et, selon le cas, leur portabilité ou vous opposer au traitement. Écrivez à ${identity.company} à l’adresse ci-dessous. Vous pouvez aussi adresser une réclamation à la CNIL.`],
 ];
 ---
 <!doctype html>
@@ -25,7 +25,7 @@ const sections = en ? [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · {identity.name}</title>
-    <meta name="description" content={en ? 'Publisher, hosting, data use, analytics choices and your rights on the NOXSY portfolio.' : 'Éditeur, hébergement, données personnelles, choix de mesure d’audience et droits sur le portfolio de NOXSY.'} />
+    <meta name="description" content={en ? `Publisher, hosting, data use, analytics choices and your rights on the ${identity.company} portfolio.` : `Éditeur, hébergement, données personnelles, choix de mesure d’audience et droits sur le portfolio de ${identity.company}.`} />
     <link rel="icon" href="/favicon.svg" />
     <link rel="canonical" href={en ? enUrl : frUrl} />
     <link rel="alternate" hreflang="fr" href={frUrl} />
@@ -39,11 +39,12 @@ const sections = en ? [
       </nav>
       <h1 class="my-10 text-5xl lg:text-7xl">{title}</h1>
       <h2 class="mb-3 text-3xl">{en ? 'Publisher' : 'Éditeur du site'}</h2>
-      <p><strong>{identity.company}</strong> · {en ? 'Share capital: €1,000.00' : 'Capital social : 1 000,00 €'}</p>
-      <p>{en ? 'Registered office: ' : 'Siège social : '}105 rue d’Erquinghem, 59280 Armentières, France</p>
-      <p>SIREN : 103 023 719</p>
-      <p>103 023 719 R.C.S. Lille Métropole</p>
-      <p>{en ? 'EU VAT number: ' : 'TVA intracommunautaire : '}FR69103023719</p>
+      <p><strong>{identity.company}</strong> · SASU ({en ? 'French single-shareholder simplified joint-stock company' : 'société par actions simplifiée unipersonnelle'})</p>
+      <p>{en ? 'Share capital: €100.00' : 'Capital social : 100,00 €'}</p>
+      <p>{en ? 'Registered office: ' : 'Siège social : '}{identity.street}, {identity.postalCode} {identity.city}, France</p>
+      <p>SIREN : {identity.siren}</p>
+      <p>{identity.siren} R.C.S. Paris</p>
+      <p>{en ? 'EU VAT number: ' : 'TVA intracommunautaire : '}{identity.vat}</p>
       <p class="mt-3">{en ? 'Publication director: ' : 'Directeur de la publication : '}{identity.name}</p>
       <p><a class="underline" href={`mailto:${identity.email}`}>{identity.email}</a></p>
       {sections.map(([heading, text]) => <section class="mt-8 max-w-[70ch]">
