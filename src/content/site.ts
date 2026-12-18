@@ -56,7 +56,7 @@ export type CaseStudy = {
 export const identity = {
   name: 'Djamel Harrous',
   role: 'Senior Data & AI Engineer',
-  email: 'contact.glom.it@proton.me',
+  email: 'contact@dharrous.dev',
   linkedin: 'https://www.linkedin.com/in/djamel-harrous-0197b469/',
   company: 'GLOM IT',
   street: '142 rue de Rivoli',
