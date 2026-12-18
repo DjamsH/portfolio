@@ -7,7 +7,7 @@ export const seo = {
   ...site.seo,
   title: 'Djamel Harrous, Freelance Senior Data & AI Engineer',
   description:
-    'I migrate business intelligence systems to Snowflake and Google Cloud, build data platforms with dbt and Airflow, and bring generative AI to your data. Available for freelance work in Paris, Lille and remotely.',
+    'Djamel Harrous, freelance Data and AI Engineer in Paris, Lille and remotely. Snowflake and Google Cloud migrations, dbt platforms and business applications.',
   ogImageAlt:
     'Djamel Harrous, Senior Data & AI Engineer. From Teradata to generative AI, without breaking anything along the way.',
 };

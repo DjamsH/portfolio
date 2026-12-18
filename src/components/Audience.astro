@@ -1,0 +1,71 @@
+---
+interface Props { english: boolean }
+const { english } = Astro.props;
+const analyticsId = import.meta.env.PUBLIC_CF_ANALYTICS_ID;
+const url = english ? '/en/privacy/' : '/confidentialite/';
+const label = english ? 'Audience measurement' : 'Mesure d’audience';
+---
+<div class="wrap flex flex-wrap gap-x-6 gap-y-3 pb-10 text-sm">
+  <a href={url} class="underline underline-offset-4">{english ? 'Legal notice & privacy' : 'Mentions légales et confidentialité'}</a>
+  <button hidden id="analytics-options" class="cursor-pointer underline underline-offset-4" aria-controls="analytics-panel">{label}</button>
+</div>
+{analyticsId && <aside hidden id="analytics-panel" data-id={analyticsId} aria-label={label}
+  class="fixed bottom-3 right-3 z-50 max-h-[80dvh] w-[min(26rem,calc(100%-1.5rem))] overflow-auto border border-ink/20 bg-paper p-5 text-sm text-ink shadow-lg">
+  <strong>{label}</strong>
+  <p class="my-3">{english ? 'Allow Cloudflare Web Analytics to measure visits and loading times? Refusing does not affect the site.' : 'Autoriser Cloudflare Web Analytics à mesurer les visites et les temps de chargement ? Le refus ne change rien à la navigation.'} <a class="underline" href={url}>{english ? 'Privacy' : 'Confidentialité'}</a></p>
+  <div class="grid grid-cols-2 gap-3">
+    <button value="no">{english ? 'Decline' : 'Refuser'}</button>
+    <button value="yes">{english ? 'Accept' : 'Accepter'}</button>
+  </div>
+</aside>}
+<style>
+  aside button { border: 1px solid; padding: .65rem; cursor: pointer; }
+  aside button:hover, aside button:focus-visible { background: var(--color-ink); color: var(--color-paper); }
+</style>
+<script>
+  const panel = document.querySelector<HTMLElement>('#analytics-panel');
+  const options = document.querySelector<HTMLButtonElement>('#analytics-options');
+  if (panel && options) {
+    const key = 'audience-v1';
+    const days = 180;
+    let active = false;
+    function start(id: string) {
+      if (active) return;
+      const script = document.createElement('script');
+      script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      script.dataset.cfBeacon = JSON.stringify({token: id});
+      script.referrerPolicy = 'no-referrer';
+      document.head.append(script);
+      active = true;
+    }
+    function choice() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) || 'null');
+        return saved?.until > Date.now() && ['yes','no'].includes(saved.value) ? saved.value : null;
+      } catch { return null; }
+    }
+    options.hidden = false;
+    const saved = choice();
+    if (saved === 'yes') start(panel.dataset.id!);
+    panel.hidden = !!saved;
+    options.onclick = () => {
+      panel.hidden = false;
+      panel.querySelector('button')?.focus();
+    };
+    for (const button of panel.querySelectorAll('button')) {
+      button.onclick = () => {
+        try {
+          // Un refus doit invalider l’ancien accord même si le quota est atteint.
+          if (button.value === 'no') localStorage.removeItem(key);
+          localStorage.setItem(key, JSON.stringify({ value: button.value, until: Date.now() + days * 86400000 }));
+        } catch { /* Le choix reste valable sur la page si le stockage est bloqué. */ }
+        panel.hidden = true;
+        if (button.value === 'yes') start(panel.dataset.id!);
+        else if (active) location.reload();
+      };
+    }
+    window.addEventListener('storage', event => {
+      if (active && (event.key === key || !event.key) && choice() !== 'yes') location.reload();
+    });
+  }
+</script>
