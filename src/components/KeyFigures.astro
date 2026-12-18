@@ -1,10 +1,13 @@
 ---
 import Count from './Count.astro';
-import { keyFigures } from '../content/site';
+import { contentFor, isEnglish } from '../lib/locale';
+
+const { keyFigures } = contentFor(Astro.url);
+const english = isEnglish(Astro.url);
 ---
 
 <section class="wrap" aria-labelledby="chiffres-title">
-  <h2 id="chiffres-title" class="sr-only">Chiffres clés</h2>
+  <h2 id="chiffres-title" class="sr-only">{english ? 'Key figures' : 'Chiffres clés'}</h2>
   <span class="rule" data-rule></span>
   <ul class="grid grid-cols-2 lg:grid-cols-4">
     {

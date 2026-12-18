@@ -1,6 +1,9 @@
 ---
 /* Étude de cas 01 : les flux RH descendent jusqu'à Snowflake, qui sert Streamlit et Cortex. */
 import VizEdge from './VizEdge.astro';
+import { isEnglish } from '../../lib/locale';
+
+const english = isEnglish(Astro.url);
 
 interface Props {
   alt: string;
@@ -10,7 +13,7 @@ const sources = [120, 180, 240];
 ---
 
 <svg class="viz" viewBox="0 0 360 330" role="img" aria-label={alt} data-viz>
-  <text class="viz-cap" x="180" y="12" text-anchor="middle">Sources RH</text>
+  <text class="viz-cap" x="180" y="12" text-anchor="middle">{english ? 'HR sources' : 'Sources RH'}</text>
   {
     sources.map((x, index) => (
       <rect

@@ -1,6 +1,9 @@
 ---
 /* Étude de cas 02 : un lineage dbt se construit, un test échoue, la revue le corrige. */
 import VizEdge from './VizEdge.astro';
+import { isEnglish } from '../../lib/locale';
+
+const english = isEnglish(Astro.url);
 
 interface Props {
   alt: string;
@@ -61,10 +64,10 @@ const half = S / 2;
   <rect class="viz-accent" x={cols.inter - half - 3} y={interRows[1] - half - 3} width={S + 6} height={S + 6} opacity="0" data-a="flash" data-t="2.4" data-d="1.3"
   ></rect>
   <text class="viz-accent-text" x={cols.inter} y={interRows[1] + 30} text-anchor="middle" opacity="0" data-a="flash" data-t="2.4" data-d="1.3">
-    test en échec
+    {english ? 'test failed' : 'test en échec'}
   </text>
   <text x={cols.inter} y={interRows[1] + 30} text-anchor="middle" data-a="fade" data-t="3.6" data-d="0.4">
-    corrigé en revue
+    {english ? 'fixed in review' : 'corrigé en revue'}
   </text>
 
   {

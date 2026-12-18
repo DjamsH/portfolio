@@ -1,5 +1,7 @@
 ---
-import { hero } from '../content/site';
+import { contentFor } from '../lib/locale';
+
+const { hero } = contentFor(Astro.url);
 
 ---
 

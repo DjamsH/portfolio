@@ -17,10 +17,11 @@ npm run check      # vérification des types
 
 ## Modifier le contenu
 
-Tout le contenu est dans **`src/content/site.ts`** : textes, chiffres, missions, logos, offres.
-Aucun composant n'est à toucher pour changer un texte ou un chiffre.
+Le français (`/`) et l’anglais (`/en/`) partagent `src/layouts/Portfolio.astro`.
+Modifier les contenus communs et français dans `src/content/site.ts` et les traductions dans
+`src/content/en.ts`. Vérifier les deux versions après tout ajout ou réordonnancement de mission.
 
-- **Chiffres** : tous provisoires, repérés par `// TODO: chiffre provisoire`.
+- **Chiffres** : les valeurs encore provisoires sont repérées par `// TODO: chiffre provisoire`.
 - **Logos clients** : un fichier par client dans `public/logos/clients/`, SVG de préférence
   (PNG et JPEG acceptés : un fond blanc se fond dans la page). Les fichiers au nom en capitales
   sont des placeholders à remplacer par les logos officiels, en gardant le même nom de fichier ;
@@ -49,7 +50,8 @@ Vercel ou Cloudflare Pages, sans adaptateur :
 ## Organisation
 
 ```
-src/content/site.ts      contenu du site
+src/content/site.ts      contenu français et données communes
+src/content/en.ts        contenu anglais
 src/styles/global.css    tokens du design system, composants, intro de la une
 src/layouts/Base.astro   <head>, SEO, JSON-LD, polices
 src/components/          une section par composant ; viz/ = schémas des études de cas

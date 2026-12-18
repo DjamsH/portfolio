@@ -1,5 +1,7 @@
 ---
-import { contact, identity } from '../content/site';
+import { contentFor } from '../lib/locale';
+
+const { contact, identity } = contentFor(Astro.url);
 
 const year = new Date().getFullYear();
 ---

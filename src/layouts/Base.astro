@@ -8,9 +8,13 @@ import serifUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-
 import serifItalicUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
 import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
-import { identity, seo, offers } from '../content/site';
+import { contentFor, isEnglish } from '../lib/locale';
+const { identity, seo, offers } = contentFor(Astro.url);
+const english = isEnglish(Astro.url);
+const frenchUrl = new URL('/', Astro.site).href;
+const englishUrl = new URL('/en/', Astro.site).href;
 
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const canonical = english ? englishUrl : frenchUrl;
 const ogImage = new URL(seo.ogImage, Astro.site).href;
 
 const jsonLd = {
@@ -32,8 +36,8 @@ const jsonLd = {
         'BigQuery',
         'dbt',
         'Apache Airflow',
-        'Migration de données',
-        'IA générative',
+        english ? 'Data migration' : 'Migration de données',
+        english ? 'Generative AI' : 'IA générative',
       ],
     },
     {
@@ -50,7 +54,7 @@ const jsonLd = {
       address: { '@type': 'PostalAddress', addressLocality: 'Paris', addressCountry: 'FR' },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Offre',
+        name: english ? 'Services' : 'Offre',
         itemListElement: offers.map((offer) => ({
           '@type': 'Offer',
           itemOffered: { '@type': 'Service', name: offer.title, description: offer.text },
@@ -62,13 +66,16 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={english ? 'en' : 'fr'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr" href={frenchUrl} />
+    <link rel="alternate" hreflang="en" href={englishUrl} />
+    <link rel="alternate" hreflang="x-default" href={frenchUrl} />
     <meta name="theme-color" content="#F6F5F1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -78,7 +85,8 @@ const jsonLd = {
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={english ? 'en_GB' : 'fr_FR'} />
+    <meta property="og:locale:alternate" content={english ? 'fr_FR' : 'en_GB'} />
     <meta property="og:site_name" content={identity.name} />
     <meta property="og:title" content={seo.title} />
     <meta property="og:description" content={seo.description} />
@@ -95,7 +103,7 @@ const jsonLd = {
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <a class="skip-link" href="#contenu">{english ? 'Skip to content' : 'Aller au contenu'}</a>
     <slot />
     <div class="cursor" data-cursor aria-hidden="true"><div class="cursor-dot"></div></div>
     <script>

@@ -1,10 +1,25 @@
 ---
-import { businessUses } from '../content/site';
 import SectionHead from './SectionHead.astro';
+import { contentFor, isEnglish } from '../lib/locale';
+
+const { businessUses } = contentFor(Astro.url);
+const english = isEnglish(Astro.url);
+const mapAlt = english
+  ? 'Market penetration map by territory and product family'
+  : 'Carte du taux de pénétration par territoire et famille de produits';
+const sqlAlt = english
+  ? 'Table and action selection in the SQL assistant'
+  : 'Sélection des tables et des actions de l’assistant SQL';
+const mapCaption = english
+  ? 'Explore the network by municipality, customer profile and product family.'
+  : 'Exploration du réseau par commune, profil de clientèle et famille de produits.';
+const sqlCaption = english
+  ? 'The assistant writes, fixes or explains SQL queries using table schemas without reading the data.'
+  : 'L’assistant génère, corrige ou explique une requête SQL à partir de la structure des tables, sans lire leurs données.';
 ---
 
 <section id="usages-snowflake" aria-labelledby="usages-title">
-  <SectionHead id="usages-title" label="Applications métier" title="Ce que vos équipes peuvent faire avec *Snowflake*." />
+  <SectionHead id="usages-title" label={english ? 'Business applications' : 'Applications métier'} title={english ? 'What your teams can do with *Snowflake*.' : 'Ce que vos équipes peuvent faire avec *Snowflake*.'} />
   {businessUses.map((item) => (
     <article class="grid-12 gap-y-8 border-t border-ink pt-8 pb-[var(--section)]">
       <div class="col-span-12 lg:col-span-5">
@@ -17,14 +32,14 @@ import SectionHead from './SectionHead.astro';
             <img src={item.id === 'carte' ? '/territoires.webp' : '/assistant-sql.webp'}
               width={item.id === 'carte' ? 1893 : 1836} height={item.id === 'carte' ? 808 : 760}
               loading="lazy" class="w-full rounded-lg border border-ink/15 shadow-sm"
-              alt={item.id === 'carte' ? 'Carte du taux de pénétration par territoire et famille de produits' : 'Sélection des tables et des actions de l’assistant SQL'} />
-            <span class="mt-2 block text-sm text-accent">Agrandir la capture dans un nouvel onglet ↗</span>
+              alt={item.id === 'carte' ? mapAlt : sqlAlt} />
+            <span class="mt-2 block text-sm text-accent">{english ? 'Open full-size screenshot in a new tab ↗' : 'Agrandir la capture dans un nouvel onglet ↗'}</span>
           </a>
-          <figcaption class="mt-3 text-sm text-ink-2">{item.id === 'carte' ? 'Exploration du réseau par commune, profil de clientèle et famille de produits.' : 'L’assistant génère, corrige ou explique une requête SQL à partir de la structure des tables, sans lire leurs données.'}</figcaption>
+          <figcaption class="mt-3 text-sm text-ink-2">{item.id === 'carte' ? mapCaption : sqlCaption}</figcaption>
         </figure>
       </div>
       <div class="col-span-12 lg:col-span-6 lg:col-start-7">
-        <h4 class="label mb-4">Mes choix d’architecture</h4>
+        <h4 class="label mb-4">{english ? 'My architecture decisions' : 'Mes choix d’architecture'}</h4>
         {item.steps.map(([title, description], index) => (
           <details class="group border-b border-ink/30">
             <summary class="cursor-pointer py-5 font-medium hover:text-accent">

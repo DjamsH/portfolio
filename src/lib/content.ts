@@ -31,16 +31,18 @@ export function getClient(id: string): Client | undefined {
 
 export const enabledClients = clients.filter((c) => c.enabled);
 
-const numberFormat = new Intl.NumberFormat('fr-FR');
+const frenchFormat = new Intl.NumberFormat('fr-FR');
+const englishFormat = new Intl.NumberFormat('en-GB');
 
-/** Nombre au format français. L'espace fine insécable est remplacée par une insécable simple,
+/** L'espace fine insécable est remplacée par une insécable simple,
  *  présente dans toutes les polices du site. */
-export function formatNumber(value: number): string {
+export function formatNumber(value: number, english = false): string {
+  const numberFormat = english ? englishFormat : frenchFormat;
   return numberFormat.format(value).replace(/\u202f/g, '\u00a0');
 }
 
-export function formatFigure(figure: Figure): string {
-  return `${figure.prefix ?? ''}${formatNumber(figure.value)}${figure.suffix ?? ''}`;
+export function formatFigure(figure: Figure, english = false): string {
+  return `${figure.prefix ?? ''}${formatNumber(figure.value, english)}${figure.suffix ?? ''}`;
 }
 
 /** Découpe « un texte *accentué* ici » en fragments, les impairs étant en italique. */

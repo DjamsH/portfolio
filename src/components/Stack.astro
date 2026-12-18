@@ -1,8 +1,10 @@
 ---
 import SectionHead from './SectionHead.astro';
 import ToolLogo from './ToolLogo.astro';
-import { stack, stackIntro } from '../content/site';
 import { getTools } from '../lib/content';
+import { contentFor } from '../lib/locale';
+
+const { stack, stackIntro } = contentFor(Astro.url);
 
 const families = stack
   .map((group) => ({ family: group.family, tools: getTools(group.tools) }))

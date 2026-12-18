@@ -96,7 +96,7 @@ function rules() {
 // 3. Compteurs : une fois seulement
 // ---------------------------------------------------------------------------
 function counters() {
-  const format = new Intl.NumberFormat('fr-FR');
+  const format = new Intl.NumberFormat(document.documentElement.lang);
   whenNear(all<HTMLElement>('[data-count]'), (counter) => {
     const live = counter.querySelector<HTMLElement>('.count-live');
     const target = Number(counter.dataset.count);

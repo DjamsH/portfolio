@@ -1,6 +1,8 @@
 ---
 import SectionHead from './SectionHead.astro';
-import { offers, offersIntro } from '../content/site';
+import { contentFor } from '../lib/locale';
+
+const { offers, offersIntro } = contentFor(Astro.url);
 ---
 
 <section id="offre" class="wrap pt-[var(--section)]" aria-labelledby="offre-title">

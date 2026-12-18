@@ -1,7 +1,10 @@
 ---
 import ToolLogo from './ToolLogo.astro';
-import { parcours } from '../content/site';
 import { getTool } from '../lib/content';
+import { contentFor, isEnglish } from '../lib/locale';
+
+const { parcours } = contentFor(Astro.url);
+const english = isEnglish(Astro.url);
 
 const lanes = parcours.lanes
   .map((lane) => ({ role: lane.role, from: getTool(lane.from), to: getTool(lane.to) }))
@@ -48,7 +51,7 @@ const milestones = parcours.milestones.map((milestone, index, all) => ({
       </div>
     </div>
 
-    <ul class="lanes" aria-label="Chaque outil d’hier et son équivalent d’aujourd’hui">
+    <ul class="lanes" aria-label={english ? 'Past tools and their modern equivalents' : 'Chaque outil d’hier et son équivalent d’aujourd’hui'}>
       {
         lanes.map((lane) => (
           <li class="lane" data-lane>

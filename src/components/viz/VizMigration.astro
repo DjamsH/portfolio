@@ -3,6 +3,9 @@
 import { migrationUnit } from '../../content/site';
 import { formatNumber } from '../../lib/content';
 import { round } from '../../lib/viz';
+import { isEnglish } from '../../lib/locale';
+
+const english = isEnglish(Astro.url);
 
 interface Props {
   alt: string;
@@ -35,7 +38,7 @@ const gridBottom = Y0 + rows * (CELL + GAP) - GAP;
 const height = gridBottom + 30;
 
 const outline = cells.map((c) => `M${c.x} ${c.y}h${CELL}v${CELL}h${-CELL}z`).join('');
-const unitLabel = formatNumber(migrationUnit);
+const unitLabel = formatNumber(migrationUnit, english);
 ---
 
 <svg class="viz" viewBox={`0 0 360 ${height}`} role="img" aria-label={alt} data-viz>
@@ -60,5 +63,9 @@ const unitLabel = formatNumber(migrationUnit);
     ))
   }
 
-  <text class="viz-cap" x={X0} y={gridBottom + 22}>{total} premiers flux · {unitLabel} par carré</text>
+  <text class="viz-cap" x={X0} y={gridBottom + 22}>
+    {english
+      ? `First ${formatNumber(total, english)} flows · ${unitLabel} per square`
+      : `${formatNumber(total, english)} premiers flux · ${unitLabel} par carré`}
+  </text>
 </svg>

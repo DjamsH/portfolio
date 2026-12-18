@@ -2,7 +2,9 @@
 import CaseStudy from './CaseStudy.astro';
 import BusinessUses from './BusinessUses.astro';
 import SectionHead from './SectionHead.astro';
-import { cases, casesIntro } from '../content/site';
+import { contentFor } from '../lib/locale';
+
+const { cases, casesIntro } = contentFor(Astro.url);
 ---
 
 <section id="etudes-de-cas" class="wrap pt-[clamp(32px,5vw,72px)]" aria-labelledby="cas-title">

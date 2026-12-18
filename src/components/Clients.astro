@@ -1,7 +1,9 @@
 ---
 import ClientLogo from './ClientLogo.astro';
-import { clientsHeading } from '../content/site';
 import { enabledClients } from '../lib/content';
+import { contentFor } from '../lib/locale';
+
+const { clientsHeading } = contentFor(Astro.url);
 
 // Le bandeau défile de la moitié de sa largeur : chaque moitié doit couvrir l'écran.
 const half = [];

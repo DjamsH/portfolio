@@ -1,12 +1,13 @@
 ---
 import { formatFigure } from '../lib/content';
 import type { Figure } from '../content/site';
+import { isEnglish } from '../lib/locale';
 
 interface Props {
   figure: Figure;
 }
 const { figure } = Astro.props;
-const text = formatFigure(figure);
+const text = formatFigure(figure, isEnglish(Astro.url));
 ---
 
 <span

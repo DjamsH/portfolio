@@ -1,6 +1,9 @@
 ---
 import type { Client } from '../content/site';
 import { clientLogoRatio } from '../lib/logos';
+import { isEnglish } from '../lib/locale';
+
+const english = isEnglish(Astro.url);
 
 interface Props {
   client: Client;
@@ -24,7 +27,7 @@ const width = Math.round(ratio * optical);
 <img
   class="client-logo"
   src={`/logos/clients/${client.file}`}
-  alt={decorative ? '' : `Logo ${client.name}`}
+  alt={decorative ? '' : english ? `${client.name} logo` : `Logo ${client.name}`}
   width={width}
   height={optical}
   style={`height:${optical}px`}

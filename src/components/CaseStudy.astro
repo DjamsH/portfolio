@@ -9,6 +9,9 @@ import VizMigration from './viz/VizMigration.astro';
 import VizPipeline from './viz/VizPipeline.astro';
 import type { CaseStudy } from '../content/site';
 import { getClient, getTools } from '../lib/content';
+import { isEnglish } from '../lib/locale';
+
+const english = isEnglish(Astro.url);
 
 interface Props {
   study: CaseStudy;
@@ -38,7 +41,7 @@ const titleId = `cas-${study.id}-titre`;
         <p class="label">{study.period} · {study.place}</p>
       </div>
 
-      <p id={`${titleId}-rang`} class="sr-only">Étude de cas {study.number}, {client?.name}</p>
+      <p id={`${titleId}-rang`} class="sr-only">{english ? 'Case study' : 'Étude de cas'} {study.number}, {client?.name}</p>
       <h3 id={titleId} class="case-title mt-6" data-split>
         <Rich text={study.title} />
       </h3>
@@ -54,7 +57,7 @@ const titleId = `cas-${study.id}-titre`;
         tools.length > 0 && (
           <ul
             class="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-ink pt-5 text-[14px]"
-            aria-label="Outils de la mission"
+            aria-label={english ? 'Tools used on this project' : 'Outils de la mission'}
           >
             {tools.map((tool) => (
               <li>

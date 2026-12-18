@@ -1,5 +1,8 @@
 ---
 import type { ResolvedTool } from '../lib/content';
+import { isEnglish } from '../lib/locale';
+
+const english = isEnglish(Astro.url);
 
 interface Props {
   tool: ResolvedTool;
@@ -18,7 +21,7 @@ const { tool, showName = true } = Astro.props;
             class="tool-ico-mono"
             viewBox="0 0 24 24"
             role={showName ? undefined : 'img'}
-            aria-label={showName ? undefined : `Logo ${tool.name}`}
+            aria-label={showName ? undefined : english ? `${tool.name} logo` : `Logo ${tool.name}`}
             aria-hidden={showName ? 'true' : undefined}
           >
             <use href={`#i-${tool.id}`} />

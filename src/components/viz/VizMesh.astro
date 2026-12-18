@@ -1,7 +1,10 @@
 ---
 /* Étude de cas 03 : des domaines épars s'assemblent autour d'une plateforme commune. */
 import VizEdge from './VizEdge.astro';
-import { meshDomains } from '../../content/site';
+import { contentFor, isEnglish } from '../../lib/locale';
+
+const { meshDomains } = contentFor(Astro.url);
+const english = isEnglish(Astro.url);
 
 interface Props {
   alt: string;
@@ -38,7 +41,7 @@ const domains = meshDomains.slice(0, 4).map((name, index) => ({ name, ...slots[i
     <rect class="viz-fill" x="104" y="141" width="152" height="48"></rect>
     <text class="viz-on-ink" x="180" y="162" text-anchor="middle">Snowflake</text>
     <text class="viz-cap" x="180" y="178" text-anchor="middle" style="fill:var(--color-label-ink)">
-      Gouvernance
+      {english ? 'Governance' : 'Gouvernance'}
     </text>
   </g>
 

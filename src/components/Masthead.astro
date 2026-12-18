@@ -1,11 +1,13 @@
 ---
-import { identity, nav, strap } from '../content/site';
+import { contentFor, isEnglish } from '../lib/locale';
+const { identity, nav, strap } = contentFor(Astro.url);
+const english = isEnglish(Astro.url);
 ---
 
 <header class="wrap pt-5 lg:pt-7">
   <div class="flex flex-wrap items-center justify-between gap-x-10 pb-2 lg:pb-3">
-    <a href="/" class="masthead-name py-2" aria-label={`${identity.name}, accueil`}>{identity.name}</a>
-    <nav aria-label="Navigation principale">
+    <a href={english ? '/en/' : '/'} class="masthead-name py-2" aria-label={`${identity.name}, ${english ? 'home' : 'accueil'}`}>{identity.name}</a>
+    <nav aria-label={english ? 'Main navigation' : 'Navigation principale'}>
       <ul class="-mx-2 flex flex-wrap lg:-mx-3">
         {
           nav.map((item) => (
@@ -16,6 +18,11 @@ import { identity, nav, strap } from '../content/site';
             </li>
           ))
         }
+        <li class="mx-2 flex items-center gap-2 text-sm font-medium lg:mx-3">
+          <a href="/" lang="fr" hreflang="fr" aria-label="Français" aria-current={!english ? 'page' : undefined} class="py-2 hover:underline aria-[current=page]:text-accent">FR</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/" lang="en" hreflang="en" aria-label="English" aria-current={english ? 'page' : undefined} class="py-2 hover:underline aria-[current=page]:text-accent">EN</a>
+        </li>
       </ul>
     </nav>
   </div>
